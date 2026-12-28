@@ -1,0 +1,13 @@
+### Create a travel plan
+POST http://localhost:8080/api/trips/plan
+Content-Type: application/json
+
+{
+  "startingLocation": "Kathmandu",
+  "destination": "Pokhara",
+  "startDate": "2027-03-01",
+  "endDate": "2027-03-04",
+  "budget": 30000,
+  "travelers": 2,
+  "preferences": "nature, adventure, peaceful places, local food"
+}

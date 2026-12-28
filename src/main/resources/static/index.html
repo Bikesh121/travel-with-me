@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Travel Planner | Explore More</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- HEADER / HERO -->
+<header class="hero">
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>✈</span> TravelPlanner
+        </div>
+
+        <a href="#plannerForm" class="nav-link">
+            Plan Your Trip
+        </a>
+    </nav>
+
+    <div class="hero-content">
+        <span class="hero-tag">YOUR JOURNEY STARTS HERE</span>
+
+        <h1>
+            Discover the World.<br>
+            <span>We'll Plan the Journey.</span>
+        </h1>
+
+        <p>
+            Create personalized travel itineraries with AI.
+            Discover destinations, explore experiences,
+            and plan your next adventure.
+        </p>
+
+        <a href="#plannerForm" class="hero-button">
+            Start Planning Your Trip →
+        </a>
+    </div>
+
+    <div class="hero-bottom">
+        <span>Explore more. Experience more.</span>
+        <span>Powered by AI ✨</span>
+    </div>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+<main class="main-container">
+
+    <!-- BACKEND STATUS -->
+    <section class="backend-status">
+
+        <div>
+            <h3>System Status</h3>
+            <p id="result">Waiting for connection...</p>
+        </div>
+
+        <button onclick="checkBackend()">
+            Check Connection
+        </button>
+
+    </section>
+
+
+    <!-- TRAVEL FORM -->
+    <section class="travel-form" id="plannerForm">
+
+        <div class="section-heading">
+            <span class="section-tag">PLAN YOUR ADVENTURE</span>
+
+            <h2>Where would you like to go?</h2>
+
+            <p>
+                Tell us a little about your journey.
+                Our AI will help create your personalized travel plan.
+            </p>
+        </div>
+
+        <form id="travelForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="startingLocation">
+                        Starting Location
+                    </label>
+
+                    <input type="text"
+                           id="startingLocation"
+                           name="startingLocation"
+                           placeholder="e.g. Kathmandu, Nepal"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="destination">
+                        Destination
+                    </label>
+
+                    <input type="text"
+                           id="destination"
+                           name="destination"
+                           placeholder="e.g. Pokhara, Nepal"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="startDate">
+                        Departure Date
+                    </label>
+
+                    <input type="date"
+                           id="startDate"
+                           name="startDate"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="endDate">
+                        Return Date
+                    </label>
+
+                    <input type="date"
+                           id="endDate"
+                           name="endDate"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="budget">
+                        Total Budget (NPR)
+                    </label>
+
+                    <input type="number"
+                           id="budget"
+                           name="budget"
+                           placeholder="e.g. 25000"
+                           min="1"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="travelers">
+                        Number of Travelers
+                    </label>
+
+                    <input type="number"
+                           id="travelers"
+                           name="travelers"
+                           min="1"
+                           value="1"
+                           required>
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label for="preferences">
+                        What kind of experience do you prefer?
+                    </label>
+
+                    <select id="preferences"
+                            name="preferences"
+                            required>
+
+                        <option value="">Select your preference</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Relaxation">Relaxation</option>
+                        <option value="Nature">Nature</option>
+                        <option value="Culture">Culture and History</option>
+                        <option value="Food">Food and Local Experiences</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="generate-button">
+                ✨ Generate My Travel Plan
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- TRAVEL RESULTS -->
+    <section class="travel-results" id="travelResults"
+             style="display: none;">
+
+        <div class="results-heading">
+            <span class="section-tag">YOUR JOURNEY</span>
+            <h2>Your Personalized Travel Plan</h2>
+            <p>Your next adventure, thoughtfully planned.</p>
+        </div>
+
+        <h3>Trip Overview</h3>
+
+        <div class="trip-summary" id="tripSummary"></div>
+        <div id="destinationPhoto" class="destination-photo"></div>
+
+
+        <h3>Estimated Budget Breakdown</h3>
+
+        <div class="budget-breakdown" id="budgetBreakdown"></div>
+
+
+        <h3>Your Daily Itinerary</h3>
+
+        <div class="itinerary-content" id="itineraryContent"></div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>AI Travel Planner · Plan smarter, travel farther.</p>
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
