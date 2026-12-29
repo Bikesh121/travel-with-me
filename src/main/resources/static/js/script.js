@@ -1,30 +1,3 @@
-
-async function checkBackend() {
-
-    const result = document.getElementById("result");
-
-    result.textContent = "Connecting...";
-
-    try {
-
-        const response = await fetch("/api/health");
-
-        if (!response.ok) {
-            throw new Error("Backend request failed");
-        }
-
-        const data = await response.text();
-
-        result.textContent = data;
-
-    } catch (error) {
-
-        result.textContent = "Connection failed: " + error.message;
-
-    }
-}
-
-
 function renderItinerary(itinerary, destination) {
     console.log("RENDER ITINERARY FUNCTION CALLED");
 
@@ -92,12 +65,6 @@ function renderItinerary(itinerary, destination) {
 
         dayCard.appendChild(dayBody);
 
-        // Create daily activity photo container
-        const photoContainer = document.createElement("div");
-        photoContainer.className = "itinerary-photo";
-
-        dayBody.appendChild(photoContainer);
-
         // Create container for daily activities
         const activityContainer = document.createElement("div");
         activityContainer.className = "itinerary-activities";
@@ -118,13 +85,6 @@ function renderItinerary(itinerary, destination) {
         ).filter(Boolean);
 
         const dayActivity = activityParts.join(" ").slice(0, 180);
-
-        // Search using destination and actual activities
-        loadItineraryPhoto(
-            photoContainer,
-            destination + " " + dayActivity,
-            destination
-        );
 
         // Extract individual sections
         const sections = [
@@ -183,11 +143,6 @@ function renderItinerary(itinerary, destination) {
     });
 
 }
-
-
-// Automatically check backend when page loads
-window.addEventListener("DOMContentLoaded", checkBackend);
-
 
 // Handle travel form submission
 document.getElementById("travelForm").addEventListener("submit", async function (event) {
@@ -451,52 +406,150 @@ async function loadDestinationPhoto(destination) {
     }
 }
 
-async function loadItineraryPhoto(photoContainer, searchQuery, fallbackQuery) {
+
+// ==============================
+// DOWNLOAD TRAVEL PLAN AS PDF
+// ==============================
+
+document.getElementById("downloadPdfButton").addEventListener("click", async function () {
+
+    const results = document.getElementById("travelResults");
+    const button = this;
+
+    if (typeof html2pdf === "undefined") {
+        alert("PDF library could not be loaded. Please check your internet connection.");
+        return;
+    }
+
+    const originalText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "Preparing PDF...";
+    button.style.display = "none";
 
     try {
-        let response = await fetch(
-            `/api/photos/search?query=${encodeURIComponent(searchQuery)}`
-        );
+        const options = {
+            margin: 10,
+            filename: "Travel-With-Me-Itinerary.pdf",
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch itinerary photo");
-        }
+            image: {
+                type: "jpeg",
+                quality: 0.98
+            },
 
-        let data = await response.json();
+            html2canvas: {
+                scale: 1.5,
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0,
+                backgroundColor: "#ffffff",
 
-        console.log("Primary photo results:", data);
+                onclone: function (clonedDocument) {
 
-        // If no activity photos are found, search the destination
-        if (!data.results || data.results.length === 0) {
+                    const clonedResults =
+                        clonedDocument.getElementById("travelResults");
 
-            console.log("Trying fallback search:", fallbackQuery);
+                    clonedResults.style.display = "block";
+                    clonedResults.style.width = "100%";
+                    clonedResults.style.maxWidth = "100%";
+                    clonedResults.style.margin = "0";
+                    clonedResults.style.padding = "24px";
+                    clonedResults.style.boxSizing = "border-box";
+                    clonedResults.style.boxShadow = "none";
+                    clonedResults.style.overflow = "visible";
 
-            response = await fetch(
-                `/api/photos/search?query=${encodeURIComponent(fallbackQuery)}`
-            );
+                    const style = clonedDocument.createElement("style");
 
-            if (!response.ok) {
-                throw new Error("Fallback photo search failed");
+                    style.textContent = `
+                        * {
+                            animation: none !important;
+                            transition: none !important;
+                        }
+
+                        html, body {
+                            margin: 0 !important;
+                            padding: 0 !important;
+                        }
+
+                        #travelResults {
+                            width: 100% !important;
+                            max-width: 100% !important;
+                            margin: 0 !important;
+                            padding: 24px !important;
+                            box-shadow: none !important;
+                        }
+
+                        .trip-summary {
+                            display: grid !important;
+                            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                            gap: 12px !important;
+                        }
+
+                        .budget-breakdown {
+                            display: grid !important;
+                            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                            gap: 12px !important;
+                        }
+
+                        .summary-card,
+                        .budget-item {
+                            min-width: 0 !important;
+                            break-inside: avoid !important;
+                            page-break-inside: avoid !important;
+                        }
+
+                        .itinerary-day {
+                            break-inside: avoid !important;
+                            page-break-inside: avoid !important;
+                            box-shadow: none !important;
+                            transform: none !important;
+                        }
+
+                        .destination-photo {
+                            break-inside: avoid !important;
+                            page-break-inside: avoid !important;
+                        }
+
+                        .destination-photo img {
+                            height: 240px !important;
+                        }
+
+                        .download-pdf-button {
+                            display: none !important;
+                        }
+                    `;
+
+                    clonedDocument.head.appendChild(style);
+                }
+            },
+
+            jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait"
+            },
+
+            pagebreak: {
+                mode: ["css"],
+                avoid: [
+                    ".itinerary-day",
+                    ".summary-card",
+                    ".budget-item",
+                    ".destination-photo"
+                ]
             }
+        };
 
-            data = await response.json();
-        }
-
-        if (!data.results || data.results.length === 0) {
-            console.log("No photos found.");
-            return;
-        }
-
-        const photo = data.results[0];
-
-        const image = document.createElement("img");
-        image.src = photo.urls.regular;
-        image.alt = photo.alt_description || fallbackQuery;
-        image.loading = "lazy";
-
-        photoContainer.appendChild(image);
+        await html2pdf().set(options).from(results).save();
 
     } catch (error) {
-        console.error("Itinerary photo error:", error);
+        console.error("PDF generation failed:", error);
+        alert("Unable to download the PDF. Please try again.");
+
+    } finally {
+        button.style.display = "";
+        button.disabled = false;
+        button.textContent = originalText;
     }
-}
+});
+

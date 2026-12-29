@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AI Travel Planner | Explore More</title>
+    <title>Travel With Me | Explore More</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,18 +15,22 @@
 
 <body>
 
-<!-- HEADER / HERO -->
+
 <header class="hero">
 
+    <!-- NAVIGATION -->
     <nav class="navbar">
+
         <div class="logo">
-            <span>✈</span> TravelPlanner
+            <span>✈</span> Travel With Me
         </div>
 
         <a href="#plannerForm" class="nav-link">
             Plan Your Trip
         </a>
+
     </nav>
+
 
     <div class="hero-content">
         <span class="hero-tag">YOUR JOURNEY STARTS HERE</span>
@@ -49,7 +53,6 @@
 
     <div class="hero-bottom">
         <span>Explore more. Experience more.</span>
-        <span>Powered by AI ✨</span>
     </div>
 
 </header>
@@ -57,21 +60,6 @@
 
 <!-- MAIN CONTENT -->
 <main class="main-container">
-
-    <!-- BACKEND STATUS -->
-    <section class="backend-status">
-
-        <div>
-            <h3>System Status</h3>
-            <p id="result">Waiting for connection...</p>
-        </div>
-
-        <button onclick="checkBackend()">
-            Check Connection
-        </button>
-
-    </section>
-
 
     <!-- TRAVEL FORM -->
     <section class="travel-form" id="plannerForm">
@@ -209,6 +197,10 @@
             <p>Your next adventure, thoughtfully planned.</p>
         </div>
 
+        <button type="button" id="downloadPdfButton" class="download-pdf-button">
+            📄 Download Travel Plan (PDF)
+        </button>
+
         <h3>Trip Overview</h3>
 
         <div class="trip-summary" id="tripSummary"></div>
@@ -220,7 +212,7 @@
         <div class="budget-breakdown" id="budgetBreakdown"></div>
 
 
-        <h3>Your Daily Itinerary</h3>
+        <h3 id="itineraryHeading">Your Daily Itinerary</h3>
 
         <div class="itinerary-content" id="itineraryContent"></div>
 
@@ -234,6 +226,7 @@
 </footer>
 
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="js/script.js"></script>
 
 </body>
