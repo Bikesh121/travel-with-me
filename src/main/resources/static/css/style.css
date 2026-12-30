@@ -891,3 +891,134 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(21, 155, 112, 0.2);
 }
+
+/* ==============================
+   TRIP GENERATION LOADING
+============================== */
+
+.loading-section {
+    margin-top: 35px;
+    padding: 55px 25px;
+    background: #ffffff;
+    border: 1px solid #e5ede8;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(25, 65, 45, 0.05);
+    text-align: center;
+    animation: loadingFadeIn 0.5s ease;
+}
+
+.loading-animation {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.loading-orbit {
+    width: 90px;
+    height: 90px;
+    border: 3px solid #dcefe5;
+    border-top-color: #159b70;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: loadingSpin 2s linear infinite;
+}
+
+.loading-plane {
+    font-size: 38px;
+    color: #159b70;
+    display: inline-block;
+    animation: planeFloat 1.5s ease-in-out infinite;
+}
+
+.loading-section h2 {
+    color: #1d382b;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.loading-section p {
+    color: #718078;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.loading-progress {
+    width: 100%;
+    max-width: 350px;
+    height: 7px;
+    background: #eaf3ed;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto 20px;
+}
+
+.loading-progress-bar {
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, #159b70, #65d6a0);
+    border-radius: 20px;
+    animation: loadingProgress 1.8s ease-in-out infinite;
+}
+
+.loading-subtitle {
+    color: #91a096;
+    font-size: 13px;
+}
+
+/* LOADING ANIMATIONS */
+
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes planeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes loadingProgress {
+    0% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+@keyframes loadingFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE LOADING DESIGN */
+
+@media (max-width: 600px) {
+    .loading-section {
+        padding: 40px 18px;
+    }
+
+    .loading-section h2 {
+        font-size: 22px;
+    }
+
+    .loading-section p {
+        font-size: 14px;
+    }
+}

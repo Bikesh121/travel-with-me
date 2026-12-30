@@ -144,6 +144,7 @@ function renderItinerary(itinerary, destination) {
 
 }
 
+
 // Handle travel form submission
 document.getElementById("travelForm").addEventListener("submit", async function (event) {
 
@@ -163,8 +164,54 @@ document.getElementById("travelForm").addEventListener("submit", async function 
 
     const submitButton = form.querySelector("button[type='submit']");
 
+    // Loading elements
+    const loadingSection = document.getElementById("loadingSection");
+    const loadingMessage = document.getElementById("loadingMessage");
+    const travelResults = document.getElementById("travelResults");
+
+    // Hide previous results
+    travelResults.style.display = "none";
+
+    // Show loading animation
+    loadingSection.style.display = "block";
+
+    // Scroll to loading animation
+    loadingSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    // Allow browser to render the loading animation
+    await new Promise(resolve => {
+        requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+        });
+    });
+
+    // Disable button
     submitButton.disabled = true;
-    submitButton.textContent = "Generating Your Plan...";
+    submitButton.textContent = "Planning Your Adventure...";
+
+    // Rotating loading messages
+    const messages = [
+        "Finding the best experiences for your trip...",
+        "Planning your daily activities...",
+        "Exploring exciting places to visit...",
+        "Organizing your travel budget...",
+        "Putting together your perfect adventure..."
+    ];
+
+    let messageIndex = 0;
+
+    loadingMessage.textContent = messages[messageIndex];
+
+    const messageInterval = setInterval(function () {
+
+        messageIndex = (messageIndex + 1) % messages.length;
+
+        loadingMessage.textContent = messages[messageIndex];
+
+    }, 2500);
 
     try {
 
@@ -181,7 +228,6 @@ document.getElementById("travelForm").addEventListener("submit", async function 
         if (!response.ok) {
             throw new Error("Failed to create travel plan");
         }
-
 
         // Display trip summary
         const tripSummary = document.getElementById("tripSummary");
@@ -231,6 +277,7 @@ document.getElementById("travelForm").addEventListener("submit", async function 
         summaryItems.forEach(function (item) {
 
             const card = document.createElement("div");
+
             card.className = "summary-card " +
                 item.label.toLowerCase().replace(/\s+/g, "-");
 
@@ -256,7 +303,12 @@ document.getElementById("travelForm").addEventListener("submit", async function 
 
         // Display structured daily itinerary
         console.log("ABOUT TO RENDER ITINERARY");
-        renderItinerary(result.itinerary, result.travelDetails.destination);
+
+        renderItinerary(
+            result.itinerary,
+            result.travelDetails.destination
+        );
+
         loadDestinationPhoto(result.travelDetails.destination);
 
         // Extract and display budget breakdown
@@ -268,6 +320,7 @@ document.getElementById("travelForm").addEventListener("submit", async function 
         const preferencesHeader = "Travel Preferences:";
 
         const budgetStart = result.itinerary.indexOf(budgetHeader);
+
         const budgetEnd = result.itinerary.indexOf(
             preferencesHeader,
             budgetStart
@@ -324,9 +377,11 @@ document.getElementById("travelForm").addEventListener("submit", async function 
 
         }
 
-        // Show results section
-        const travelResults = document.getElementById("travelResults");
+        // Hide loading animation
+        clearInterval(messageInterval);
+        loadingSection.style.display = "none";
 
+        // Show results section
         travelResults.style.display = "block";
 
         // Scroll to results
@@ -345,12 +400,17 @@ document.getElementById("travelForm").addEventListener("submit", async function 
 
     } finally {
 
+        clearInterval(messageInterval);
+
+        loadingSection.style.display = "none";
+
         submitButton.disabled = false;
-        submitButton.textContent = "Generate Travel Plan";
+        submitButton.textContent = "✨ Generate My Travel Plan";
 
     }
 
 });
+
 
 async function loadDestinationPhoto(destination) {
     const photoContainer = document.getElementById("destinationPhoto");
